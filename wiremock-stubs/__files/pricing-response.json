@@ -1,0 +1,8 @@
+{
+  "productId": "P001",
+  "price": 29.99,
+  "currency": "USD",
+  "discount": 10,
+  "finalPrice": 26.99
+}
+

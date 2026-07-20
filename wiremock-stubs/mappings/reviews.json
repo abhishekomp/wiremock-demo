@@ -1,0 +1,15 @@
+{
+  "name": "reviews-P001",
+  "request": {
+    "method": "GET",
+    "url": "/reviews/P001"
+  },
+  "response": {
+    "status": 200,
+    "bodyFileName": "reviews-response.json",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}
+

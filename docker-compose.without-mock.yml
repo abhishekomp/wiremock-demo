@@ -1,0 +1,30 @@
+# ══════════════════════════════════════════════════════════
+#  WORLD 1 — WITHOUT MOCK  🔴
+#
+#  product-service calls the chaos-server.
+#  The chaos-server randomly fails, delays, and returns
+#  different data on every call.
+#
+#  Run:   docker-compose -f docker-compose.without-mock.yml up --build
+#  Test:  ./test.sh
+# ══════════════════════════════════════════════════════════
+
+services:
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "8080:8080"
+    environment:
+      PRICING_API_URL: http://chaos-server:3000/pricing
+      INVENTORY_API_URL: http://chaos-server:3000/inventory
+      REVIEWS_API_URL: http://chaos-server:3000/reviews
+    depends_on:
+      - chaos-server
+    restart: on-failure
+
+  chaos-server:
+    build: ./chaos-server
+    ports:
+      - "3000:3000"
+

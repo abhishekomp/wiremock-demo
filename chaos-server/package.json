@@ -1,0 +1,10 @@
+{
+  "name": "chaos-server",
+  "version": "1.0.0",
+  "description": "Deliberately unreliable API server for the wiremock-demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
+

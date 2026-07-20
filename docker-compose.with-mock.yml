@@ -1,0 +1,33 @@
+# ══════════════════════════════════════════════════════════
+#  WORLD 2 — WITH MOCK  🟢
+#
+#  product-service calls WireMock instead.
+#  WireMock serves pre-packaged stubs from wiremock-stubs/.
+#  Every call succeeds instantly with identical data.
+#
+#  Run:   docker-compose -f docker-compose.with-mock.yml up --build
+#  Test:  ./test.sh
+# ══════════════════════════════════════════════════════════
+
+services:
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "8080:8080"
+    environment:
+      PRICING_API_URL: http://wiremock:8080/pricing
+      INVENTORY_API_URL: http://wiremock:8080/inventory
+      REVIEWS_API_URL: http://wiremock:8080/reviews
+    depends_on:
+      - wiremock
+
+  wiremock:
+    image: wiremock/wiremock:3.3.1
+    ports:
+      - "9090:8080"
+    volumes:
+      - ./wiremock-stubs/mappings:/home/wiremock/mappings
+      - ./wiremock-stubs/__files:/home/wiremock/__files
+    command: --port 8080 --no-request-journal
+

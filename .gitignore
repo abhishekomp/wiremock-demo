@@ -1,0 +1,25 @@
+# ── Maven build output ─────────────────────────────────────────────
+target/
+*.jar
+*.war
+*.ear
+
+# ── IDE files ──────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.classpath
+.project
+.settings/
+
+# ── OS files ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Docker build cache ─────────────────────────────────────────────
+.build/
+
+# ── Temp test output ───────────────────────────────────────────────
+/tmp/product_response.json
+
